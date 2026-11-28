@@ -14,15 +14,15 @@ A hands-on Windows infrastructure and security project demonstrating how I built
 This project demonstrates the implementation of a Windows domain environment using:
 
 - [x] [Microsoft Azure](https://github.com/ShaunTeka/azure-cloud-portfolio/tree/main/azure-vm-deployment)
-- [ ] Windows Server
-- [ ] Active Directory Domain Services
-- [ ] DNS
-- [ ] Windows 11
-- [ ] Group Policy
-- [ ] Microsoft Defender
-- [ ] Windows Defender Firewall
-- [ ] Windows File Services
-- [ ] PowerShell
+- [x] [Windows Server](https://github.com/ShaunTeka/azure-cloud-portfolio/tree/main/azure-vm-deployment#solution-architecture)
+- [x] [Active Directory Domain Services](https://github.com/ShaunTeka/azure-cloud-portfolio/tree/main/active-directory-gpo-lab/active-directory-setup)
+- [x] [DNS](https://github.com/ShaunTeka/azure-cloud-portfolio/tree/main/active-directory-gpo-lab/active-directory-setup)
+- [x] [Windows 11](https://github.com/ShaunTeka/azure-cloud-portfolio/tree/main/active-directory-gpo-lab/client-domain-join)
+- [x] [Group Policy](https://github.com/ShaunTeka/azure-cloud-portfolio/tree/main/active-directory-gpo-lab/group-policy-security)
+- [x] [Microsoft Defender](https://github.com/ShaunTeka/azure-cloud-portfolio/tree/main/active-directory-gpo-lab/group-policy-security)
+- [x] [Windows Defender Firewall](https://github.com/ShaunTeka/azure-cloud-portfolio/tree/main/active-directory-gpo-lab/group-policy-security)
+- [x] [Windows File Services](https://github.com/ShaunTeka/azure-cloud-portfolio/tree/main/active-directory-gpo-lab/group-policy-security)
+- [x] [PowerShell](https://github.com/ShaunTeka/azure-cloud-portfolio/tree/main/active-directory-gpo-lab/powershell-active-directory-automation)
 
 ## Infrastructure Lifecycle
 
