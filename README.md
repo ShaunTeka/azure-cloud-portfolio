@@ -1,4 +1,5 @@
 # Azure Cloud Portfolio
+![Azure VM Deployment](https://img.shields.io/badge/Azure_VM-Deployment-0078D4?style=flat-square&logo=microsoftazure&logoColor=white) ![Azure Networking](https://img.shields.io/badge/Azure-Networking-0078D4?style=flat-square&logo=microsoftazure&logoColor=white) ![Azure Storage](https://img.shields.io/badge/Azure-Storage-0078D4?style=flat-square&logo=microsoftazure&logoColor=white) ![Entra ID RBAC](https://img.shields.io/badge/Microsoft_Entra_ID-RBAC-512BD4?style=flat-square&logo=microsoft&logoColor=white) ![Azure Monitoring](https://img.shields.io/badge/Azure-Monitoring-0078D4?style=flat-square&logo=microsoftazure&logoColor=white) ![Azure Governance](https://img.shields.io/badge/Azure-Governance-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
 
 **Building practical Microsoft Azure skills through hands-on cloud projects.**
 
