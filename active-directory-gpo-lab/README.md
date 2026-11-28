@@ -1,4 +1,9 @@
 # Active Directory + Group Policy Security Lab
+![Windows Server](https://img.shields.io/badge/Windows%20Server-2025-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![Microsoft Azure](https://img.shields.io/badge/Microsoft%20Azure-Cloud-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
+![Active Directory](https://img.shields.io/badge/Active%20Directory-AD%20DS-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![DNS](https://img.shields.io/badge/DNS-Configured-28A745?style=for-the-badge)
+![Project Status](https://img.shields.io/badge/Project-Completed-success?style=for-the-badge)
 
 A hands-on Windows infrastructure and security project demonstrating how I built, integrated, secured, managed, and validated an **Active Directory Domain Services environment hosted on Microsoft Azure**.
 
