@@ -134,21 +134,17 @@ VNet
 
 This provides a cleaner foundation for controlling communication between systems.
 
-### Screenshot:
+### Screenshot: Virtual Network Address Space
 
-See:
+![VNet Address Space](screenshots/05-configure-vnet-address-space.png)
 
-```text
-screenshots/01-vnet/
-screenshots/02-subnets/
-```
+The lab VNet was configured with the `10.10.0.0/16` private address space, providing sufficient address capacity for separate server, client, and administrative network segments.
 
-Recommended evidence:
+### Completed Subnet Segmentation
 
-```text
-05-configure-vnet-address-space.png
-30-completed-subnet-segmentation-overview.png
-```
+![Subnet Segmentation](screenshots/30-completed-subnet-segmentation-overview.png)
+
+The final VNet design separated server, client, and Bastion workloads into dedicated subnets.
 
 ---
 
@@ -183,17 +179,11 @@ nsg-clients
 
 This allowed security rules to be applied independently to the two network zones.
 
-### Screenshot:
+### Screenshot: Server NSG Association
 
-```text
-screenshots/03-nsg/
-```
+![Server NSG Association](screenshots/03-nsg/28-server-nsg-subnet-association-verified.png)
 
-Recommended evidence:
-
-```text
-28-server-nsg-subnet-association-verified.png
-```
+The `nsg-servers` Network Security Group was associated with `snet-servers`, allowing security rules to be enforced at the server-subnet level.
 
 ---
 
@@ -240,16 +230,17 @@ Neither VM required a directly assigned public IP address for the final administ
 
 ### Screenshot:
 
-```text
-screenshots/04-private-vms/
-```
+### SERVER01 Network Configuration
 
-Recommended evidence:
+![SERVER01 Private Network](screenshots/40-server01-private-network-verification.png)
 
-```text
-39-client01-private-network-verification.png
-40-server01-private-network-verification.png
-```
+`SERVER01` was deployed to `snet-servers` and configured for private network access without a directly assigned public IP address.
+
+### CLIENT01 Network Configuration
+
+![CLIENT01 Private Network](screenshots/39-client01-private-network-verification.png)
+
+`CLIENT01` was deployed to `snet-clients`, creating a separate client network zone for connectivity and security testing.
 
 ---
 
@@ -292,20 +283,17 @@ The Bastion Developer SKU was used for this development and testing environment.
 
 The deployment allowed access to the VMs through the Azure Portal while the test VMs remained privately addressed.
 
-### Screenshot:
+### Screenshot: Bastion Developer Deployment
 
-```text
-screenshots/05-bastion/
-```
+![Azure Bastion Developer](screenshots/43-bastion-developer-deployment-successful.png)
 
-Recommended evidence:
+Azure Bastion Developer was successfully provisioned to provide private administrative access to the lab VMs.
 
-```text
-42-select-bastion-developer-sku.png
-43-bastion-developer-deployment-successful.png
-44-server01-bastion-session-successful.png
-46-client01-bastion-login-successful.png
-```
+### Private VM Access Through Bastion
+
+![SERVER01 Bastion Session](screenshots/44-server01-bastion-session-successful.png)
+
+A browser-based Bastion session confirmed that `SERVER01` could be securely administered without assigning a public IP directly to the VM.
 
 ---
 
@@ -339,11 +327,11 @@ TcpTestSucceeded : True
 
 This confirmed successful private TCP connectivity between the client and server subnets.
 
-### Screenshot:
+### Screenshot: Baseline Connectivity Result
 
-```text
-screenshots/06-troubleshooting/48-private-rdp-connectivity-successful.png
-```
+![Successful Private RDP Connectivity](screenshots/48-private-rdp-connectivity-successful.png)
+
+The successful result established a working baseline before introducing any restrictive network security rules.
 
 ---
 
@@ -393,11 +381,11 @@ SERVER01
 10.10.1.4
 ```
 
-### Screenshot:
+### Screenshot: Intentional Deny Rule
 
-```text
-screenshots/06-troubleshooting/50-create-deny-rdp-from-client-subnet-rule.png
-```
+![Deny RDP NSG Rule](screenshots/50-create-deny-rdp-from-client-subnet-rule.png)
+
+The `Deny-RDP-From-Client-Subnet` rule intentionally blocked TCP port `3389` traffic originating from the `10.10.2.0/24` client subnet.
 
 ---
 
@@ -426,11 +414,11 @@ This confirmed that the newly created NSG rule was successfully blocking TCP por
 
 > Note: The failed ping was not used as the primary validation because ICMP and RDP/TCP traffic can be controlled independently. `TcpTestSucceeded` was the relevant result for testing TCP port `3389`.
 
-### Screenshot:
+### Screenshot: Connectivity Blocked
 
-```text
-screenshots/06-troubleshooting/52-private-rdp-connectivity-blocked.png
-```
+![Blocked RDP Connectivity](screenshots/52-private-rdp-connectivity-blocked.png)
+
+The second connectivity test confirmed that the NSG rule was actively preventing TCP port `3389` communication from `CLIENT01` to `SERVER01`.
 
 At this point, the problem was deliberately left in place so that Azure diagnostic tools could be used to identify the root cause.
 
@@ -462,11 +450,11 @@ The diagnostic test was configured using:
 | Destination Port | `3389` |
 | Diagnostics | Connectivity, NSG diagnostic, Next hop, Port scanner |
 
-### Screenshot:
+### Screenshot: Connection Troubleshoot Configuration
 
-```text
-screenshots/06-troubleshooting/55-configure-client-to-server-diagnostic-test.png
-```
+![Network Watcher Diagnostic Configuration](screenshots/55-configure-client-to-server-diagnostic-test.png)
+
+Azure Network Watcher Connection Troubleshoot was configured to test TCP connectivity from `CLIENT01` to `SERVER01` on port `3389`. 
 
 ---
 
@@ -503,11 +491,11 @@ The diagnostic results showed that:
 - The next hop through the Virtual Network was valid.
 - The server-side inbound NSG was denying the tested connection.
 
-### Screenshot:
+### Screenshot: Network Watcher Diagnostic Result
 
-```text
-screenshots/06-troubleshooting/56-network-watcher-identifies-nsg-deny.png
-```
+![Network Watcher NSG Diagnosis](screenshots/56-network-watcher-identifies-nsg-deny.png)
+
+The diagnostic results isolated the failure to the inbound server-side Network Security Group. Outbound communication and routing succeeded, while the inbound NSG diagnostic returned `Deny` and identified `nsg-servers`.
 
 ---
 
@@ -553,11 +541,11 @@ was removed from:
 nsg-servers
 ```
 
-### Screenshot:
+### Screenshot: NSG Rule Remediation
 
-```text
-screenshots/06-troubleshooting/57-remove-deny-rdp-nsg-rule.png
-```
+![Remove Deny RDP Rule](screenshots/57-remove-deny-rdp-nsg-rule.png)
+
+After Network Watcher identified the inbound NSG as the source of the failure, the intentionally created deny rule was removed from `nsg-servers`.
 
 The NSG restriction was removed while the rest of the network architecture remained unchanged.
 
@@ -591,11 +579,11 @@ TcpTestSucceeded : False
 TcpTestSucceeded : True
 ```
 
-### Screenshot:
+### Screenshot: Connectivity Restored
 
-```text
-screenshots/06-troubleshooting/58-connectivity-restored-after-nsg-remediation.png
-```
+![Connectivity Restored](screenshots/58-connectivity-restored-after-nsg-remediation.png)
+
+The final PowerShell test confirmed that connectivity was restored after removing the restrictive NSG rule.
 
 This completed the troubleshooting lifecycle:
 
