@@ -181,7 +181,7 @@ This allowed security rules to be applied independently to the two network zones
 
 ### Screenshot: Server NSG Association
 
-![Server NSG Association](screenshots/03-nsg/28-server-nsg-subnet-association-verified.png)
+![Server NSG Association](screenshots/28-server-nsg-subnet-association-verified.png)
 
 The `nsg-servers` Network Security Group was associated with `snet-servers`, allowing security rules to be enforced at the server-subnet level.
 
