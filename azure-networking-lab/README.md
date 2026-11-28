@@ -775,4 +775,4 @@ Designed and deployed a segmented Microsoft Azure network using a dedicated VNet
 Deployed Windows Server 2025 and Windows 11 workloads without directly assigned public IP addresses and used Azure Bastion Developer for private administrative access.
 
 Validated cross-subnet TCP connectivity using PowerShell, deliberately introduced an NSG-based RDP connectivity failure, diagnosed the issue with Azure Network Watcher, identified the blocking inbound NSG rule, remediated the configuration, and verified successful connectivity restoration.
-```
+
