@@ -1,3 +1,10 @@
+# Azure Virtual Machine Deployment Lab
+
+![Microsoft Azure](https://img.shields.io/badge/Microsoft_Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white) ![Azure VM](https://img.shields.io/badge/Azure-Virtual_Machine-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white) ![Windows Server](https://img.shields.io/badge/Windows_Server-2025-0078D4?style=for-the-badge&logo=windows&logoColor=white) ![Networking](https://img.shields.io/badge/Azure-Networking-0089D6?style=for-the-badge&logo=microsoftazure&logoColor=white) ![Security](https://img.shields.io/badge/Network-Security_Group-5C2D91?style=for-the-badge&logo=microsoftazure&logoColor=white) ![RDP](https://img.shields.io/badge/Remote_Access-RDP-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+
+> Hands-on Azure infrastructure lab demonstrating secure deployment, configuration, networking, and administration of a Windows Server virtual machine.
+
+---
 
 ## Project Overview
 
